@@ -418,7 +418,11 @@ public partial class TuomiokirkkoBlockBuilder : Node3D
 
         AddStaticBox(west, "RiverQuayEast", new Vector3(2.2f, 3.0f, 80f), new Vector3(-43.5f, -1.2f, 0f), _cobbleMat);
         AddStaticBox(west, "RiverQuayWest", new Vector3(24f, 3.0f, 80f), new Vector3(-76f, -1.2f, 0f), _cobbleMat);
-        AddVisualMesh(west, "AurajokiWater", new PlaneMesh { Size = new Vector2(24f, 96f) }, new Vector3(-54f, -1.6f, 0f), _waterMat);
+        west.AddChild(new AurajokiSurface
+        {
+            Name = "AurajokiWater", Mesh = new PlaneMesh { Size = new Vector2(24f, 96f) },
+            Position = new Vector3(-54f, -1.6f, 0f), MaterialOverride = _waterMat
+        });
 
         AddStaticBox(west, "TuomiokirkkosiltaDeck", new Vector3(28f, 0.8f, 10f), new Vector3(-54f, -0.1f, 8f), _cobbleMat);
         AddWalkSlope(west, "BridgeApproach", new(-40, .30f, 8), new(-38.6f, -.05f, 8), 10, true);

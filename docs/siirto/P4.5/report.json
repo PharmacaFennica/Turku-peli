@@ -1,0 +1,52 @@
+{
+  "camera_position_target_vertical_fov": {
+    "quay": [
+      "(-44.1, 1.95, -14.0)",
+      "(-54.0, -1.2, 4.0)"
+    ],
+    "rail": [
+      "(-54.0, 2.1, 3.65)",
+      "(-54.0, -1.6, -6.0)"
+    ]
+  },
+  "driver": "vulkan",
+  "engine": "4.8-stable (official)",
+  "frozen_lights": 7,
+  "gpu": "AMD Radeon 740M Graphics",
+  "motion": "Static, FOV 55, wetness 0.65, water moving during timing",
+  "profile": "Overcast1642",
+  "renderer": "forward_plus",
+  "seed": 19111642,
+  "size": "1280x720",
+  "time": "1911 16:42",
+  "timing": {
+    "quay_P4": {
+      "fps": 133.842430281106,
+      "gpu_median_ms": 5.66250014305115,
+      "over_budget": 3,
+      "p99_ms": 15.181,
+      "worst_ms": 30.943
+    },
+    "quay_P45": {
+      "fps": 150.356156144868,
+      "gpu_median_ms": 5.2664999961853,
+      "over_budget": 0,
+      "p99_ms": 7.826,
+      "worst_ms": 7.908
+    },
+    "rail_P4": {
+      "fps": 139.204085175886,
+      "gpu_median_ms": 5.67400002479553,
+      "over_budget": 0,
+      "p99_ms": 8.667,
+      "worst_ms": 9.485
+    },
+    "rail_P45": {
+      "fps": 133.895496053058,
+      "gpu_median_ms": 5.8289999961853,
+      "over_budget": 0,
+      "p99_ms": 9.323,
+      "worst_ms": 10.465
+    }
+  }
+}
