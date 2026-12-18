@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/visual_review/GeodataStudy.cs" id="1_study"]
+[ext_resource type="Script" path="res://core_cs/Geodata/ChunkNeighborhoodLoader.cs" id="2_loader"]
+[ext_resource type="Shader" path="res://shaders/overcast1642.gdshader" id="3_sky"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+shader = ExtResource("3_sky")
+
+[sub_resource type="Sky" id="Sky_overcast"]
+sky_material = SubResource("ShaderMaterial_sky")
+radiance_size = 1
+
+[sub_resource type="Environment" id="Environment_study"]
+background_mode = 2
+sky = SubResource("Sky_overcast")
+ambient_light_source = 3
+ambient_light_energy = 0.35
+tonemap_mode = 4
+tonemap_exposure = 1.05
+fog_enabled = true
+fog_mode = 0
+fog_density = 0.0012
+fog_sky_affect = 0.12
+
+[node name="GeodataStudy" type="Node3D"]
+script = ExtResource("1_study")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_study")
+
+[node name="Sun1642" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.68, -0.34, 0.65, 0, 0.88, 0.47, -0.73, -0.32, 0.6, 0, 120, 0)
+light_color = Color(0.91, 0.95, 1, 1)
+light_energy = 1.18
+shadow_enabled = true
+directional_shadow_max_distance = 600.0
+
+[node name="ChunkNeighborhoodLoader" type="Node3D" parent="."]
+script = ExtResource("2_loader")
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+fov = 54.0
+far = 3500.0

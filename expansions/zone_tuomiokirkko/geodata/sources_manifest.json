@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-18",
+  "verified_sources": [
+    {
+      "source_id": "turku_wfs_katualueet",
+      "provider": "Turun kaupunki (Kaupunkiympäristö)",
+      "service": "https://turku.asiointi.fi/TeklaOGCWeb/WFS.ashx (WFS 1.1.0, GIS:Katualueet, EPSG:3067)",
+      "license": "CC BY 4.0 (Turun avoin paikkatietorajapinta)",
+      "accessed_on": "2026-12-18",
+      "accuracy_note": "Kantakarttapohjainen kunnallistekninen aineisto (~0.05-0.3 m sijaintitarkkuus).",
+      "used_for": [
+        "Auransilta origo (1907)",
+        "Tuomiokirkkosilta (1904)",
+        "Kauppatori kontrollipiste"
+      ]
+    },
+    {
+      "source_id": "turku_wfs_rakennukset",
+      "provider": "Turun kaupunki (Kaupunkiympäristö)",
+      "service": "https://turku.asiointi.fi/TeklaOGCWeb/WFS.ashx (WFS 1.1.0, GIS:Rakennukset, EPSG:3067)",
+      "license": "CC BY 4.0",
+      "accessed_on": "2026-12-18",
+      "accuracy_note": "Sisältää pysyvän rakennustunnuksen (VTJ-PRT) ja Valmistunut-vuoden. Suodatettu <= 1911; ei sisällä vuoden 1911 jälkeen purettuja puutaloja.",
+      "used_for": [
+        "Säilyneet <=1911 rakennukset ja pysyvät tunnisteet"
+      ]
+    },
+    {
+      "source_id": "turku_wfs_korkeuspiste_korkeuskayra",
+      "provider": "Turun kaupunki (Kaupunkiympäristö)",
+      "service": "https://turku.asiointi.fi/TeklaOGCWeb/WFS.ashx (WFS 1.1.0, GIS:Kanta_Korkeuspiste & GIS:Kanta_Korkeuskayra, EPSG:3067 / N2000)",
+      "license": "CC BY 4.0",
+      "accessed_on": "2026-12-18",
+      "accuracy_note": "436 korkeuspistettä + 8595 korkeuskäyräpistettä N2000-järjestelmässä; 10 m ruudukko interpoloitu IDW:llä.",
+      "used_for": [
+        "10 m N2000-korkeusruudukko ilman saumavirheitä"
+      ]
+    },
+    {
+      "source_id": "turku_wfs_vesikohde",
+      "provider": "Turun kaupunki (Kaupunkiympäristö)",
+      "service": "https://turku.asiointi.fi/TeklaOGCWeb/WFS.ashx (WFS 1.1.0, GIS:Kanta_Vesikohde_alueet, EPSG:3067)",
+      "license": "CC BY 4.0",
+      "accessed_on": "2026-12-18",
+      "accuracy_note": "Nykyinen Aurajoen vesialuerajaus; vuoden 1911 rantatäyttöjen oikaisu odottaa historiallista asemakarttaa.",
+      "used_for": [
+        "Aurajoen vesialuepolygonit"
+      ]
+    },
+    {
+      "source_id": "osm_nominatim",
+      "provider": "OpenStreetMap / Nominatim",
+      "service": "https://nominatim.openstreetmap.org/search",
+      "license": "ODbL 1.0",
+      "accessed_on": "2026-12-18",
+      "accuracy_note": "Riippumaton WGS84->EPSG:3067 ristitarkistus maamerkeille.",
+      "used_for": [
+        "Kontrollipisteiden residuaalitarkistus"
+      ]
+    },
+    {
+      "source_id": "mercator_1913_1914_asemakartta",
+      "provider": "Mercators Handels- och Industri-Kalender (omistajan toimittama arkistoskannaus)",
+      "service": "res://expansions/zone_tuomiokirkko/geodata/maps/turku_mercator_1913_1914.jpg",
+      "license": "Public domain (1913–1914)",
+      "accessed_on": "2026-12-18",
+      "accuracy_note": "2000 x 1146 px JPEG, SHA-256 5c09aaecefb83f971b77b861a963a654d8deb264483455635d584396c1378fb6, 10 Turku WFS EPSG:3067 kontrollipisteen affiininen sovitus (RMSE 3.54 m / 1.36 px, max 6.63 m, pohjoinen 29.53° myötäpäivään). Mukana QGIS-yhteensopivat .jgw- ja .prj-sivutiedostot.",
+      "used_for": [
+        "Georeferoitu historiallinen referenssirasteri (GeodataStudy M-taso)",
+        "P6:n purettujen 1911 korttelien ja rantaviivan digitointipohja"
+      ]
+    }
+  ],
+  "missing_sources": [
+    {
+      "source_id": "mercator_1913_1914_vector_digitization",
+      "description": "Mercatorin 1913–1914 kartalta purettujen vuoden 1911 rakennusten ja 1911 rantaviivan vektoridigitointi.",
+      "status": "DEFERRED_TO_P6_BY_SCOPE",
+      "impact": "Georeferoitu rasteri on mukana P5.5A:ssa; vektoripolygonit tuotetaan P6-vaiheessa ennen korttelien mallinnusta."
+    },
+    {
+      "source_id": "mml_dem_2m_10m",
+      "description": "Maanmittauslaitoksen Korkeusmalli 2 m / 10 m (GeoTIFF / ASCII Grid, N2000, CC BY 4.0).",
+      "status": "MISSING_API_KEY_OR_OWNER_DELIVERY",
+      "impact": "MML WCS/WMTS vaatii käyttäjäkohtaisen API-avaimen (HTTP 401 ilman avainta). N2000ElevationTile.LoadFromEsriAsciiGrid tukee suoraa .asc-latausta kun aineisto toimitetaan."
+    }
+  ]
+}
