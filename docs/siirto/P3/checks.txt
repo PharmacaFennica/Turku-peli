@@ -1,0 +1,17 @@
+PASS a albedo
+PASS a roughness
+PASS a wetness
+PASS a matte seams and sparse pools
+PASS b albedo
+PASS b roughness
+PASS b wetness
+PASS b matte seams and sparse pools
+PASS R 0.08
+PASS R 0.85
+F7 overlay=True backend=ImmediateMesh
+PASS F7 enabled
+PASS native fallback mesh
+F7 overlay=False backend=ImmediateMesh
+PASS F7 disabled
+F7 overlay=True backend=ImmediateMesh
+PASS F7 yard grid
