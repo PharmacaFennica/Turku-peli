@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProjektAuraExpansionManifest",
+  "type": "object",
+  "required": [
+    "expansion_id",
+    "display_name",
+    "era_min",
+    "era_max",
+    "entry_scene"
+  ],
+  "properties": {
+    "expansion_id": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "era_min": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "era_max": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "entry_scene": {
+      "type": "string"
+    }
+  }
+}

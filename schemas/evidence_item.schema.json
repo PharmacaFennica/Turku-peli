@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProjektAuraEvidenceItem",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "type",
+    "district_id",
+    "ohrana_weight"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "district_id": {
+      "type": "string"
+    },
+    "ohrana_weight": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "decays_in_days": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

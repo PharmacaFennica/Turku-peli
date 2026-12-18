@@ -1,0 +1,20 @@
+{
+  "expansion_id": "zone_tuomiokirkko_1911",
+  "display_name": "Turun tuomiokirkon alue (1911)",
+  "era_min": 1,
+  "era_max": 4,
+  "entry_scene": "res://expansions/zone_tuomiokirkko/scenes/TuomiokirkkoMain.tscn",
+  "landmarks": [
+    "Turun tuomiokirkko (Unikankare)",
+    "Tuomiokirkontori",
+    "Vanha Akatemiatalo",
+    "Tuomiokirkkopuisto & Brahenpuisto",
+    "Aurajoki & Tuomiokirkkosilta"
+  ],
+  "starting_objective": {
+    "id": "obj_deliver_proof_1911",
+    "title": "TOIMITA OIKOVEDOS",
+    "cover_role": "KIRJAPAINON LÄHETTI",
+    "target_npc": "npc_press_contact_tuomiokirkko"
+  }
+}

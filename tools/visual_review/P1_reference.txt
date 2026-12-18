@@ -1,0 +1,105 @@
+shader_type spatial;
+render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+
+// Globaali sade/märkyysparametri (säädettävissä ajon aikana [R]-näppäimellä tai sääjärjestelmällä)
+global uniform float world_wetness;
+
+uniform sampler2D albedo_tex : source_color, filter_nearest, repeat_enable;
+uniform sampler2D roughness_tex : hint_default_white, filter_nearest, repeat_enable;
+uniform sampler2D emission_tex : source_color, hint_default_black, filter_nearest, repeat_enable;
+
+uniform vec4 albedo_tint : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform vec2 uv_scale = vec2(1.0, 1.0);
+uniform float roughness_scale : hint_range(0.0, 2.0) = 1.0;
+uniform float wetness_sensitivity : hint_range(0.0, 1.0) = 0.65;
+uniform float emission_energy : hint_range(0.0, 16.0) = 0.0;
+uniform vec3 emission_color : source_color = vec3(1.0, 0.72, 0.30);
+
+// Skarven-tyylin ydinasetukset
+uniform bool use_world_planar_uv = true;
+uniform float texels_per_meter : hint_range(8.0, 128.0) = 48.0;
+uniform bool snap_light_vertex = true;
+uniform bool snap_normal = true;
+uniform float max_snap_offset : hint_range(0.0, 0.25) = 0.045;
+
+varying vec3 v_world_pos;
+varying vec3 v_world_normal;
+
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+void fragment() {
+	vec2 tex_size = vec2(textureSize(albedo_tex, 0));
+	vec2 eff_uv = UV * uv_scale;
+
+	if (use_world_planar_uv) {
+		vec3 an = abs(v_world_normal);
+		vec2 planar;
+		if (an.y >= an.x && an.y >= an.z) {
+			planar = v_world_pos.xz;
+		} else if (an.x >= an.y && an.x >= an.z) {
+			planar = v_world_pos.zy;
+		} else {
+			planar = v_world_pos.xy;
+		}
+		eff_uv = planar * (texels_per_meter / tex_size);
+	}
+
+	// 1. Tekselin keskipiste UV-avaruudessa ja erotus fragmenttiin
+	vec2 texel_center_uv = (floor(eff_uv * tex_size) + 0.5) / tex_size;
+	vec2 uv_delta = texel_center_uv - eff_uv;
+
+	// 2. Käänteinen Jacobin matriisi ruutuavaruuden osittaisderivaatoilla
+	vec2 dudx = dFdx(eff_uv);
+	vec2 dudy = dFdy(eff_uv);
+	float det = dudx.x * dudy.y - dudx.y * dudy.x;
+
+	if (abs(det) > 1e-8) {
+		if (snap_light_vertex) {
+			vec3 dpdx = dFdx(VERTEX);
+			vec3 dpdy = dFdy(VERTEX);
+			vec3 dpdu = (dpdx * dudy.y - dpdy * dudx.y) / det;
+			vec3 dpdv = (dpdy * dudx.x - dpdx * dudy.x) / det;
+			vec3 offset = dpdu * uv_delta.x + dpdv * uv_delta.y;
+			float len = length(offset);
+			if (len > max_snap_offset) {
+				offset = (offset / len) * max_snap_offset;
+			}
+			LIGHT_VERTEX = VERTEX + offset;
+		}
+
+		if (snap_normal) {
+			vec3 dndx = dFdx(NORMAL);
+			vec3 dndy = dFdy(NORMAL);
+			vec3 dndu = (dndx * dudy.y - dndy * dudx.y) / det;
+			vec3 dndv = (dndy * dudx.x - dndx * dudy.x) / det;
+			vec3 n_off = dndu * uv_delta.x + dndv * uv_delta.y;
+			if (length(n_off) < 0.45) {
+				NORMAL = normalize(NORMAL + n_off);
+			}
+		}
+	}
+
+	// 3. Albedo + korkeakontrastinen Roughness (EI normal-karttoja!)
+	vec4 alb = texture(albedo_tex, eff_uv) * albedo_tint;
+	float rgh = clamp(texture(roughness_tex, eff_uv).r * roughness_scale, 0.05, 1.0);
+
+	// 4. Dynaaminen tekselikohtainen märkyys (sade & märät mukulakivet)
+	float wet = clamp(world_wetness * wetness_sensitivity, 0.0, 1.0);
+	float puddle_mask = smoothstep(0.92, 0.45, rgh);
+	alb.rgb *= mix(1.0, 0.68, wet * (0.4 + 0.6 * puddle_mask));
+	rgh = mix(rgh, min(rgh, 0.16), wet * puddle_mask);
+
+	ALBEDO = alb.rgb;
+	ROUGHNESS = rgh;
+	METALLIC = 0.0;
+	SPECULAR = mix(0.45, 0.85, wet * puddle_mask);
+
+	if (emission_energy > 0.001) {
+		vec3 em = texture(emission_tex, eff_uv).rgb;
+		float has_tex = max(em.r, max(em.g, em.b));
+		EMISSION = (has_tex > 0.01 ? em : emission_color) * emission_energy;
+	}
+}

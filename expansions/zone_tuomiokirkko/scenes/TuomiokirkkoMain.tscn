@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://expansions/zone_tuomiokirkko/scripts/TuomiokirkkoBlockBuilder.cs" id="1_builder"]
+[ext_resource type="Script" path="res://core_cs/Player/PlayerController.cs" id="2_player"]
+[ext_resource type="Script" path="res://ui/HudController.cs" id="3_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.11, 0.17, 0.24, 1)
+sky_horizon_color = Color(0.32, 0.41, 0.48, 1)
+ground_bottom_color = Color(0.04, 0.06, 0.08, 1)
+ground_horizon_color = Color(0.2, 0.26, 0.32, 1)
+sun_angle_max = 16.0
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+ambient_light_color = Color(0.22, 0.34, 0.44, 1)
+ambient_light_energy = 0.26
+tonemap_mode = 4
+tonemap_exposure = 1.05
+glow_enabled = true
+glow_intensity = 0.32
+glow_bloom = 0.12
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.016
+volumetric_fog_albedo = Color(0.42, 0.54, 0.62, 1)
+volumetric_fog_emission = Color(0.03, 0.06, 0.09, 1)
+volumetric_fog_emission_energy = 0.35
+volumetric_fog_anisotropy = 0.45
+
+[node name="TuomiokirkkoMain" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="AutumnSun1642" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.68, -0.34, 0.65, 0, 0.88, 0.47, -0.73, -0.32, 0.6, 0, 28, 0)
+light_color = Color(0.62, 0.76, 0.88, 1)
+light_energy = 0.92
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.4
+
+[node name="TuomiokirkkoBlockBuilder" type="Node3D" parent="."]
+script = ExtResource("1_builder")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(-0.26, 0, -0.965, 0, 1, 0, 0.965, 0, -0.26, -6.5, 0.1, -1.5)
+script = ExtResource("2_player")
+WalkSpeed = 1.8
+SprintSpeed = 4.6
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")

@@ -1,0 +1,44 @@
+; Engine configuration file.
+; Generated for Projekti Aura — Turun Tuomiokirkon alue (1911)
+; Target: Godot 4.8 (.NET 10 / Forward+)
+
+config_version=5
+
+[application]
+
+config/name="Projekti Aura - Tuomiokirkko 1911"
+config/description="1899-1917 Turku & saaristo — Modulaarinen vakoilu- ja kaupunkisandbox (Skarven texel-snapped PBR)"
+run/main_scene="res://expansions/zone_tuomiokirkko/scenes/TuomiokirkkoMain.tscn"
+config/features=PackedStringArray("4.8", "C#", "Forward Plus")
+
+[autoload]
+
+EventBus="*res://core_cs/Autoloads/EventBus.cs"
+WorldState="*res://core_cs/Autoloads/WorldState.cs"
+ExpansionLoader="*res://core_cs/Autoloads/ExpansionLoader.cs"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[dotnet]
+
+project/assembly_name="ProjektAura"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/use_taa=false
+environment/defaults/default_clear_color=Color(0.08, 0.11, 0.14, 1)
+
+[shader_globals]
+
+world_wetness={
+"type": "float",
+"value": 0.65
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProjektAuraNpcProfile",
+  "type": "object",
+  "required": [
+    "npc_id",
+    "civilian_name",
+    "profession",
+    "social_class",
+    "languages"
+  ],
+  "properties": {
+    "npc_id": {
+      "type": "string"
+    },
+    "civilian_name": {
+      "type": "string"
+    },
+    "profession": {
+      "type": "string"
+    },
+    "social_class": {
+      "enum": [
+        "working",
+        "bourgeois",
+        "official",
+        "military"
+      ]
+    },
+    "languages": {
+      "type": "object"
+    },
+    "loyalty": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "stress": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "is_ohrana_mole": {
+      "type": "boolean"
+    }
+  }
+}
