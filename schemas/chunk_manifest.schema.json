@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProjektAuraChunkManifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "chunk_id",
+    "chunk_x",
+    "chunk_z",
+    "chunk_size_m",
+    "local_bounds_xz",
+    "epsg3067_bounds",
+    "elevation",
+    "buildings",
+    "bridges",
+    "water_areas"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "chunk_id": { "type": "string", "pattern": "^c_-?[0-9]+_-?[0-9]+$" },
+    "chunk_x": { "type": "integer" },
+    "chunk_z": { "type": "integer" },
+    "chunk_size_m": { "type": "number", "const": 150.0 },
+    "local_bounds_xz": {
+      "type": "object",
+      "required": ["min_x", "max_x", "min_z", "max_z"],
+      "properties": {
+        "min_x": { "type": "number" },
+        "max_x": { "type": "number" },
+        "min_z": { "type": "number" },
+        "max_z": { "type": "number" }
+      }
+    },
+    "epsg3067_bounds": {
+      "type": "object",
+      "required": ["min_e", "max_e", "min_n", "max_n"],
+      "properties": {
+        "min_e": { "type": "number" },
+        "max_e": { "type": "number" },
+        "min_n": { "type": "number" },
+        "max_n": { "type": "number" }
+      }
+    },
+    "elevation": {
+      "type": "object",
+      "required": ["vertical_datum", "source_id", "grid_step_m", "grid_width", "grid_height", "heights_m"],
+      "properties": {
+        "vertical_datum": { "type": "string", "const": "N2000" },
+        "source_id": { "type": "string" },
+        "grid_step_m": { "type": "number" },
+        "grid_width": { "type": "integer", "minimum": 2 },
+        "grid_height": { "type": "integer", "minimum": 2 },
+        "raw_sample_count_in_chunk": { "type": "integer", "minimum": 0 },
+        "max_nearest_sample_dist_m": { "type": "number", "minimum": 0 },
+        "uncertainty_m": { "type": "number", "minimum": 0 },
+        "min_height_m": { "type": "number" },
+        "max_height_m": { "type": "number" },
+        "heights_m": {
+          "type": "array",
+          "items": { "type": "number" }
+        }
+      }
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "feature_id",
+          "vtj_prt",
+          "source_id",
+          "construction_year",
+          "floor_level",
+          "anchor_epsg3067",
+          "anchor_local_xz",
+          "owner_chunk",
+          "touched_chunks",
+          "crosses_chunk_boundary",
+          "base_height_n2000_m",
+          "footprint_local_xz"
+        ],
+        "properties": {
+          "feature_id": { "type": "string" },
+          "vtj_prt": { "type": "string" },
+          "source_id": { "type": "string" },
+          "address_fi": { "type": "string" },
+          "construction_date_raw": { "type": "string" },
+          "construction_year": { "type": "integer", "maximum": 1911 },
+          "floor_count": { "type": "integer", "minimum": 1 },
+          "floor_level": { "type": "integer", "minimum": -1, "maximum": 2 },
+          "anchor_epsg3067": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+          "anchor_local_xz": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+          "owner_chunk": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } },
+          "touched_chunks": { "type": "array" },
+          "crosses_chunk_boundary": { "type": "boolean" },
+          "base_height_n2000_m": { "type": "number" },
+          "estimated_roof_height_m": { "type": "number", "minimum": 1.0 },
+          "height_is_estimated": { "type": "boolean" },
+          "footprint_area_m2": { "type": "number", "minimum": 0 },
+          "footprint_local_xz": { "type": "array", "minItems": 3 }
+        }
+      }
+    },
+    "bridges": { "type": "array" },
+    "water_areas": { "type": "array" }
+  }
+}

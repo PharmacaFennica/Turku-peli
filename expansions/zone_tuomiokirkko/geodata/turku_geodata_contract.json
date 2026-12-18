@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "crs": "EPSG:3067",
+  "crs_name": "ETRS89 / TM35FIN",
+  "vertical_datum": "N2000",
+  "scale_meters_per_unit": 1.0,
+  "chunk_size_m": 150.0,
+  "local_axes": {
+    "x": "east_meters (E - E0)",
+    "z": "south_meters (N0 - N)",
+    "y": "n2000_height_meters (separate from integer floor_level -1..2)"
+  },
+  "origin": {
+    "landmark": "Auransilta (Turku, opened 1907)",
+    "method": "area_weighted_centroid_of_3_bridge_polygons",
+    "source_id": "turku_wfs_katualueet",
+    "source_feature_ids": [
+      "94156130",
+      "94156066",
+      "94155143"
+    ],
+    "e0": 239889.012,
+    "n0": 6710714.999,
+    "central_deck_94155143_e": 239889.097,
+    "central_deck_94155143_n": 6710715.93,
+    "central_deck_offset_uncertainty_m": 0.935
+  },
+  "water_surface_n2000_m": null,
+  "water_surface_reference_estimate_m": 0.35,
+  "water_surface_note": "1911 Aurajoki water surface is NOT locked to 0.0 m; Baltic sea-level variation (~-0.5..+1.0 m) and ~0.5 m post-glacial land uplift since 1911 keep historical water level separate until hydrographic confirmation.",
+  "world_map_bounds_local_xz": {
+    "min_x": -150.0,
+    "max_x": 600.0,
+    "min_z": -450.0,
+    "max_z": 150.0
+  },
+  "control_points": [
+    {
+      "id": "auransilta",
+      "name": "Auransilta (origo, 1907)",
+      "primary_source": "turku_wfs_katualueet",
+      "primary_epsg3067": [
+        239889.012,
+        6710714.999
+      ],
+      "local_xz": [
+        0.0,
+        0.0
+      ],
+      "chunk": [
+        0,
+        0
+      ],
+      "cross_check_source": "osm_nominatim:way/526219736",
+      "cross_check_wgs84": [
+        60.4485475,
+        22.2697415
+      ],
+      "cross_check_epsg3067": [
+        239888.835,
+        6710714.95
+      ],
+      "residual_m": 0.184
+    },
+    {
+      "id": "turun_tuomiokirkko",
+      "name": "Turun tuomiokirkko (1300)",
+      "primary_source": "turku_wfs_rakennukset:103371570S",
+      "primary_epsg3067": [
+        240395.502,
+        6711111.641
+      ],
+      "local_xz": [
+        506.49,
+        -396.642
+      ],
+      "chunk": [
+        3,
+        -3
+      ],
+      "cross_check_source": "osm_nominatim:way/437169589",
+      "cross_check_wgs84": [
+        60.4524476,
+        22.2784509
+      ],
+      "cross_check_epsg3067": [
+        240398.352,
+        6711114.164
+      ],
+      "residual_m": 3.806
+    },
+    {
+      "id": "turun_kaupungintalo",
+      "name": "Turun kaupungintalo (1811)",
+      "primary_source": "turku_wfs_rakennukset:1032958849",
+      "primary_epsg3067": [
+        239828.938,
+        6710746.835
+      ],
+      "local_xz": [
+        -60.074,
+        -31.836
+      ],
+      "chunk": [
+        -1,
+        -1
+      ],
+      "cross_check_source": "osm_nominatim:way/22495091",
+      "cross_check_wgs84": [
+        60.4487856,
+        22.268642
+      ],
+      "cross_check_epsg3067": [
+        239830.352,
+        6710745.769
+      ],
+      "residual_m": 1.771
+    },
+    {
+      "id": "tuomiokirkkosilta",
+      "name": "Tuomiokirkkosilta (1904)",
+      "primary_source": "turku_wfs_katualueet",
+      "primary_epsg3067": [
+        240205.159,
+        6711100.977
+      ],
+      "local_xz": [
+        316.147,
+        -385.978
+      ],
+      "chunk": [
+        2,
+        -3
+      ],
+      "cross_check_source": "osm_nominatim:way/529165089",
+      "cross_check_wgs84": [
+        60.452246,
+        22.2749024
+      ],
+      "cross_check_epsg3067": [
+        240201.863,
+        6711105.758
+      ],
+      "residual_m": 5.807
+    },
+    {
+      "id": "vanha_akatemiatalo",
+      "name": "Vanha Akatemiatalo (1816)",
+      "primary_source": "turku_wfs_rakennukset:103371569R",
+      "primary_epsg3067": [
+        240457.0,
+        6711034.613
+      ],
+      "local_xz": [
+        567.988,
+        -319.614
+      ],
+      "chunk": [
+        3,
+        -3
+      ],
+      "cross_check_source": null,
+      "cross_check_wgs84": null,
+      "cross_check_epsg3067": null,
+      "residual_m": null
+    },
+    {
+      "id": "turun_kauppatori",
+      "name": "Turun kauppatori",
+      "primary_source": "turku_wfs_katualueet",
+      "primary_epsg3067": [
+        239759.591,
+        6711070.63
+      ],
+      "local_xz": [
+        -129.421,
+        -355.631
+      ],
+      "chunk": [
+        -1,
+        -3
+      ],
+      "cross_check_source": "osm_nominatim:way/621404185",
+      "cross_check_wgs84": [
+        60.4517221,
+        22.2668467
+      ],
+      "cross_check_epsg3067": [
+        239755.263,
+        6711079.35
+      ],
+      "residual_m": 9.735
+    }
+  ],
+  "historical_map_georef_path": "res://expansions/zone_tuomiokirkko/geodata/maps/turku_mercator_1913_1914_georef.json"
+}

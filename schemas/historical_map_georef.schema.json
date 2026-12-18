@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProjektAuraHistoricalMapGeoref",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "map_id",
+    "title",
+    "publication_years",
+    "license",
+    "image_resource_path",
+    "world_file_path",
+    "prj_file_path",
+    "image_sha256",
+    "image_width_px",
+    "image_height_px",
+    "pixel_convention",
+    "crs",
+    "transform_method",
+    "affine_pixel_to_epsg3067",
+    "affine_epsg3067_to_pixel",
+    "pixel_scale_x_m",
+    "pixel_scale_y_m",
+    "printed_scale_bar_estimate_m_per_px",
+    "north_clockwise_from_image_up_deg",
+    "rmse_m",
+    "rmse_px",
+    "max_residual_m",
+    "coverage_corners_epsg3067",
+    "coverage_corners_local_xz",
+    "ground_control_points",
+    "digitization_scope_note"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "map_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "publication_years": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 1 },
+    "image_resource_path": { "type": "string", "minLength": 1 },
+    "world_file_path": { "type": "string", "minLength": 1 },
+    "prj_file_path": { "type": "string", "minLength": 1 },
+    "image_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "image_width_px": { "type": "integer", "minimum": 1 },
+    "image_height_px": { "type": "integer", "minimum": 1 },
+    "pixel_convention": { "type": "string", "minLength": 1 },
+    "crs": { "type": "string", "const": "EPSG:3067" },
+    "transform_method": { "type": "string", "minLength": 1 },
+    "affine_pixel_to_epsg3067": {
+      "type": "object",
+      "required": ["e_px", "e_py", "e_offset", "n_px", "n_py", "n_offset"],
+      "properties": {
+        "e_px": { "type": "number" },
+        "e_py": { "type": "number" },
+        "e_offset": { "type": "number" },
+        "n_px": { "type": "number" },
+        "n_py": { "type": "number" },
+        "n_offset": { "type": "number" }
+      }
+    },
+    "affine_epsg3067_to_pixel": {
+      "type": "object",
+      "required": ["px_e", "px_n", "px_offset", "py_e", "py_n", "py_offset"],
+      "properties": {
+        "px_e": { "type": "number" },
+        "px_n": { "type": "number" },
+        "px_offset": { "type": "number" },
+        "py_e": { "type": "number" },
+        "py_n": { "type": "number" },
+        "py_offset": { "type": "number" }
+      }
+    },
+    "pixel_scale_x_m": { "type": "number", "exclusiveMinimum": 0 },
+    "pixel_scale_y_m": { "type": "number", "exclusiveMinimum": 0 },
+    "printed_scale_bar_estimate_m_per_px": { "type": "number", "exclusiveMinimum": 0 },
+    "north_clockwise_from_image_up_deg": { "type": "number" },
+    "rmse_m": { "type": "number", "minimum": 0 },
+    "rmse_px": { "type": "number", "minimum": 0 },
+    "max_residual_m": { "type": "number", "minimum": 0 },
+    "coverage_corners_epsg3067": {
+      "type": "object",
+      "required": ["top_left", "top_right", "bottom_left", "bottom_right"],
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": { "type": "number" }
+      }
+    },
+    "coverage_corners_local_xz": {
+      "type": "object",
+      "required": ["top_left", "top_right", "bottom_left", "bottom_right"],
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": { "type": "number" }
+      }
+    },
+    "ground_control_points": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "legend_number",
+          "source_id",
+          "epsg3067",
+          "pixel_xy",
+          "predicted_epsg3067",
+          "residual_e_m",
+          "residual_n_m",
+          "residual_m"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "legend_number": { "type": "string" },
+          "source_id": { "type": "string" },
+          "epsg3067": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+          "pixel_xy": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+          "predicted_epsg3067": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+          "residual_e_m": { "type": "number" },
+          "residual_n_m": { "type": "number" },
+          "residual_m": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "digitization_scope_note": { "type": "string" }
+  }
+}

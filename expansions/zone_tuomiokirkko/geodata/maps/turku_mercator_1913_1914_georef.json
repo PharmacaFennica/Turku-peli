@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "map_id": "turku_mercator_1913_1914",
+  "title": "Plankarta öfver Åbo Stad / Turun kaupungin asemakartta (Mercators Handels- och Industri-Kalender 1913–1914)",
+  "publication_years": "1913-1914",
+  "license": "Public domain (julkaistu 1913–1914; projektin omistajan toimittama arkistoskannaus)",
+  "image_resource_path": "res://expansions/zone_tuomiokirkko/geodata/maps/turku_mercator_1913_1914.jpg",
+  "world_file_path": "res://expansions/zone_tuomiokirkko/geodata/maps/turku_mercator_1913_1914.jgw",
+  "prj_file_path": "res://expansions/zone_tuomiokirkko/geodata/maps/turku_mercator_1913_1914.prj",
+  "image_sha256": "5c09aaecefb83f971b77b861a963a654d8deb264483455635d584396c1378fb6",
+  "image_width_px": 2000,
+  "image_height_px": 1146,
+  "pixel_convention": "0-based pixel centers (px in 0..width-1, py in 0..height-1; UV = (px + 0.5)/width, (py + 0.5)/height)",
+  "crs": "EPSG:3067",
+  "transform_method": "2d_affine_ols_10_wfs_gcps",
+  "affine_pixel_to_epsg3067": {
+    "e_px": 2.254769298,
+    "e_py": 1.27720189,
+    "e_offset": 236078.116559304,
+    "n_px": 1.297576813,
+    "n_py": -2.23240101,
+    "n_offset": 6710486.318970812
+  },
+  "affine_epsg3067_to_pixel": {
+    "px_e": 0.3336514914904765,
+    "px_n": 0.19088878459742123,
+    "px_offset": -1359724.3931842358,
+    "py_e": 0.19393399171634904,
+    "py_n": -0.33699462411757053,
+    "py_offset": 2215614.2432064447
+  },
+  "pixel_scale_x_m": 2.6015,
+  "pixel_scale_y_m": 2.5719,
+  "printed_scale_bar_estimate_m_per_px": 2.609,
+  "north_clockwise_from_image_up_deg": 29.53,
+  "rmse_m": 3.539,
+  "rmse_px": 1.36,
+  "max_residual_m": 6.629,
+  "coverage_corners_epsg3067": {
+    "top_left": [
+      236078.117,
+      6710486.319
+    ],
+    "top_right": [
+      240585.4,
+      6713080.175
+    ],
+    "bottom_left": [
+      237540.513,
+      6707930.22
+    ],
+    "bottom_right": [
+      242047.797,
+      6710524.076
+    ]
+  },
+  "coverage_corners_local_xz": {
+    "top_left": [
+      -3810.895,
+      228.68
+    ],
+    "top_right": [
+      696.388,
+      -2365.176
+    ],
+    "bottom_left": [
+      -2348.499,
+      2784.779
+    ],
+    "bottom_right": [
+      2158.785,
+      190.923
+    ]
+  },
+  "ground_control_points": [
+    {
+      "id": "auransilta",
+      "name": "Auransilta (1907)",
+      "legend_number": "",
+      "source_id": "turku_wfs_katualueet:94156130,94156066,94155143",
+      "epsg3067": [
+        239889.012,
+        6710714.999
+      ],
+      "pixel_xy": [
+        1315.5,
+        661.5
+      ],
+      "predicted_epsg3067": [
+        239889.135,
+        6710716.548
+      ],
+      "residual_e_m": 0.123,
+      "residual_n_m": 1.549,
+      "residual_m": 1.554
+    },
+    {
+      "id": "tuomiokirkkosilta",
+      "name": "Tuomiokirkkosilta (1904)",
+      "legend_number": "",
+      "source_id": "turku_wfs_katualueet",
+      "epsg3067": [
+        240205.159,
+        6711100.977
+      ],
+      "pixel_xy": [
+        1494.5,
+        592.5
+      ],
+      "predicted_epsg3067": [
+        240204.611,
+        6711102.85
+      ],
+      "residual_e_m": -0.548,
+      "residual_n_m": 1.873,
+      "residual_m": 1.951
+    },
+    {
+      "id": "turun_kauppatori",
+      "name": "Turun kauppatori (Aleksanterintori)",
+      "legend_number": "",
+      "source_id": "turku_wfs_katualueet",
+      "epsg3067": [
+        239759.591,
+        6711070.63
+      ],
+      "pixel_xy": [
+        1337.5,
+        518.0
+      ],
+      "predicted_epsg3067": [
+        239755.461,
+        6711065.444
+      ],
+      "residual_e_m": -4.13,
+      "residual_n_m": -5.186,
+      "residual_m": 6.629
+    },
+    {
+      "id": "turun_kaupungintalo",
+      "name": "Turun kaupungintalo (1811)",
+      "legend_number": "35",
+      "source_id": "turku_wfs_rakennukset:1032958849",
+      "epsg3067": [
+        239828.938,
+        6710746.835
+      ],
+      "pixel_xy": [
+        1300.0,
+        638.0
+      ],
+      "predicted_epsg3067": [
+        239824.171,
+        6710748.897
+      ],
+      "residual_e_m": -4.767,
+      "residual_n_m": 2.062,
+      "residual_m": 5.193
+    },
+    {
+      "id": "turun_tuomiokirkko",
+      "name": "Turun tuomiokirkko (1300)",
+      "legend_number": "48 (sv) / 46 (fi)",
+      "source_id": "turku_wfs_rakennukset:103371570S",
+      "epsg3067": [
+        240395.502,
+        6711111.641
+      ],
+      "pixel_xy": [
+        1562.0,
+        627.0
+      ],
+      "predicted_epsg3067": [
+        240400.872,
+        6711113.419
+      ],
+      "residual_e_m": 5.37,
+      "residual_n_m": 1.778,
+      "residual_m": 5.656
+    },
+    {
+      "id": "vanha_akatemiatalo",
+      "name": "Vanha Akatemiatalo (1816)",
+      "legend_number": "49",
+      "source_id": "turku_wfs_rakennukset:103371569R",
+      "epsg3067": [
+        240457.0,
+        6711034.613
+      ],
+      "pixel_xy": [
+        1565.5,
+        665.5
+      ],
+      "predicted_epsg3067": [
+        240457.936,
+        6711032.013
+      ],
+      "residual_e_m": 0.936,
+      "residual_n_m": -2.6,
+      "residual_m": 2.764
+    },
+    {
+      "id": "vartiovuori",
+      "name": "Vartiovuoren tähtitorni (1819)",
+      "legend_number": "59",
+      "source_id": "turku_wfs_rakennukset:103446958M",
+      "epsg3067": [
+        240270.003,
+        6710711.089
+      ],
+      "pixel_xy": [
+        1441.5,
+        737.5
+      ],
+      "predicted_epsg3067": [
+        240270.303,
+        6710710.38
+      ],
+      "residual_e_m": 0.3,
+      "residual_n_m": -0.709,
+      "residual_m": 0.77
+    },
+    {
+      "id": "taidemuseo",
+      "name": "Turun taidemuseo (1904)",
+      "legend_number": "3",
+      "source_id": "turku_wfs_rakennukset:103321634X",
+      "epsg3067": [
+        239497.648,
+        6711361.077
+      ],
+      "pixel_xy": [
+        1308.0,
+        368.0
+      ],
+      "predicted_epsg3067": [
+        239497.365,
+        6711362.026
+      ],
+      "residual_e_m": -0.283,
+      "residual_n_m": 0.949,
+      "residual_m": 0.99
+    },
+    {
+      "id": "mikaelinkirkko",
+      "name": "Mikaelinkirkko (1905)",
+      "legend_number": "6",
+      "source_id": "turku_wfs_rakennukset:103371568P",
+      "epsg3067": [
+        238692.86,
+        6710819.72
+      ],
+      "pixel_xy": [
+        937.0,
+        395.0
+      ],
+      "predicted_epsg3067": [
+        238695.33,
+        6710820.35
+      ],
+      "residual_e_m": 2.47,
+      "residual_n_m": 0.63,
+      "residual_m": 2.549
+    },
+    {
+      "id": "turun_linna",
+      "name": "Turun linna (1280)",
+      "legend_number": "45",
+      "source_id": "turku_wfs_rakennukset:103371526B",
+      "epsg3067": [
+        237533.357,
+        6709408.971
+      ],
+      "pixel_xy": [
+        280.0,
+        645.5
+      ],
+      "predicted_epsg3067": [
+        237533.886,
+        6709408.626
+      ],
+      "residual_e_m": 0.529,
+      "residual_n_m": -0.345,
+      "residual_m": 0.632
+    }
+  ],
+  "digitization_scope_note": "Rasteri georeferoitu P5.5A:ssa (10 WFS-kontrollipistettä). Vuoden 1911 jälkeen purettujen puutalokorttelien ja rantaviivan vektoridigitointi toteutetaan P6-vaiheessa."
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProjektAuraGeodataContract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "crs",
+    "vertical_datum",
+    "scale_meters_per_unit",
+    "chunk_size_m",
+    "local_axes",
+    "origin",
+    "world_map_bounds_local_xz",
+    "control_points"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "crs": { "type": "string", "const": "EPSG:3067" },
+    "crs_name": { "type": "string" },
+    "vertical_datum": { "type": "string", "const": "N2000" },
+    "scale_meters_per_unit": { "type": "number", "const": 1.0 },
+    "chunk_size_m": { "type": "number", "const": 150.0 },
+    "local_axes": {
+      "type": "object",
+      "required": ["x", "z", "y"],
+      "properties": {
+        "x": { "type": "string" },
+        "z": { "type": "string" },
+        "y": { "type": "string" }
+      }
+    },
+    "origin": {
+      "type": "object",
+      "required": ["landmark", "method", "source_id", "e0", "n0"],
+      "properties": {
+        "landmark": { "type": "string" },
+        "method": { "type": "string" },
+        "source_id": { "type": "string" },
+        "source_feature_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "e0": { "type": "number" },
+        "n0": { "type": "number" },
+        "central_deck_94155143_e": { "type": "number" },
+        "central_deck_94155143_n": { "type": "number" },
+        "central_deck_offset_uncertainty_m": { "type": "number", "minimum": 0 }
+      }
+    },
+    "water_surface_n2000_m": { "type": ["number", "null"] },
+    "water_surface_reference_estimate_m": { "type": "number" },
+    "water_surface_note": { "type": "string" },
+    "historical_map_georef_path": { "type": ["string", "null"] },
+    "world_map_bounds_local_xz": {
+      "type": "object",
+      "required": ["min_x", "max_x", "min_z", "max_z"],
+      "properties": {
+        "min_x": { "type": "number" },
+        "max_x": { "type": "number" },
+        "min_z": { "type": "number" },
+        "max_z": { "type": "number" }
+      }
+    },
+    "control_points": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "primary_source", "primary_epsg3067", "local_xz", "chunk"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "primary_source": { "type": "string" },
+          "primary_epsg3067": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+          "local_xz": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+          "chunk": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } },
+          "cross_check_source": { "type": ["string", "null"] },
+          "cross_check_wgs84": {
+            "type": ["array", "null"],
+            "items": { "type": "number" }
+          },
+          "cross_check_epsg3067": {
+            "type": ["array", "null"],
+            "items": { "type": "number" }
+          },
+          "residual_m": { "type": ["number", "null"], "minimum": 0 }
+        }
+      }
+    }
+  }
+}
