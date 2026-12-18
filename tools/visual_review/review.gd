@@ -124,7 +124,7 @@ func run():
 		"renderer": RenderingServer.get_current_rendering_method(), "driver": RenderingServer.get_current_rendering_driver_name(),
 		"size": "1280x720", "seed": SEED, "time": "1911 16:42", "frozen_lights": lamps,
 		"camera_position_target_vertical_fov": VIEWS, "timing": {}, "motion": "(-7,1.55,0) to (1,1.55,0), -Z tilted down, FOV 54",
-		"profile": "B" if b.has_node("AuraLightPreview") else "scene"}
+		"profile": b.get_node("AuraLightPreview").call("ProfileName") if b.has_node("AuraLightPreview") else "scene"}
 	for wet in [0.0,0.65,1.0]:
 		var tag := "w%03d" % roundi(wet*100)
 		world.ApplyWetness(wet)
