@@ -1,15 +1,13 @@
-# Aloita tästä | 18.12.2026 | M0 → P4
+# Projekti Aura | 18.12.2026 | P4 katselmoitavana
 
-**Tila** M0 toteutettu ja automaattisesti todennettu Linux + Godot 4.8 .NET 10 -ympäristössä `origin/main` (`cf2a42a`) -pohjan päällä; omistajan yhdistäminen `main`-haaraan, lopullinen hyväksyntä sekä Radeon 740M / Windows -ajot vielä avoinna. Pelikoodia ei ole muutettu. M0:n regressiotestit tarkistavat molemmat oikovedoksen luovutushaarat.
+Omistaja Vilho hyväksyi Antigravityn M0:n (`175ff69`). Se on yhdistetty GitHubin main-haaraan. P3-tagi `v0.3.0-p3` osoittaa versioon `cf2a42a349119fc1056f17c53bc71d344db085a7`.
 
-**Lähtö** Alkuperäinen `Aura_P3.zip` (145 tiedostoa, SHA-256 `9863C11AEC289D1077844506E5B0D4B43C812F712EE38AFCA6D1D8DA97282E2E`). Siirtopaketti `Aura_P3_Antigravity.zip` (165 tiedostoa, SHA-256 `a8d7393d50931c622e6a97c7ecdec4eff9813278121bfea5db738a6bbe160356`, tallessa Git-commitissa `c47995a`). GitHubin kanoninen `origin/main`-lähtöpohja: `cf2a42a349119fc1056f17c53bc71d344db085a7` (`cf2a42a`, paikallinen tagi `v0.3.0-p3`; sisältää 165 P3-tiedostoa + `Aura_P3_Kasikirja.md` + 5 `.uid`-tiedostoa, ilman juuren `Aura_P3_Antigravity.zip`-tiedostoa). M0-työhaara `mechanics/m0` (synkronoitu `origin/mechanics/m0`-haaraan).
+Astra toteutti haarassa `graphics/p4` lähtöcommitin `66e4782c6a3d7aeb914be7f663dda58e9a9131ae` päälle kiinteän Overcast1642-valoprofiilin. Käynnistys näyttää P4:n. L vaihtaa järjestyksessä P4 → A → B → P4. A on skenen alkuperäinen valo, B on P3:n oletus. WorldState hallitsee aikaa. P4 ei vaihtele kellon mukana.
 
-**Seuraava kirjoittaja** ChatGPT Astra (suositeltu haara `graphics/p4` sen jälkeen, kun omistaja on yhdistänyt `mechanics/m0`:n `main`-haaraan). Yksi tehtävä: **P4 — Pilvinen syyspäivä 16:42** (`Overcast1642`-valoprofiili `ADR-006`:n ja `docs/Aura1911_Astra.md`:n mukaan, yksi ympäristöohjain, `WorldState` ainoana kellona `WorldTimeTick`-signaalilla, A/B-vertailut, GPU-lisä ≤ 0,8 ms 720p). Älä aloita P5.5-geodataa tai muuta pelilogiikkaa.
+[Raportti ja toisto-ohje](vaiheet/P4.md) · [Kuvat ja mittaukset](P4/) · [M0:n havainnot](vaiheet/M0.md)
 
-**Lukittu** P1-liike ja kuvakulmat, portaiden ja sillan läpäisy (`walk_p2.gd`), P2.1-suodatus, P3:n kolmen kartan sopimus (`check_p3.gd`), M0:n luovutuksen regressiotesti (`tools/visual_review/handoff_m0.gd`), 1:1 ja geodatan ajoitus P5.5:een. Säilytä `docs/siirto/P3/perf.json` ja `docs/siirto/P3/w065_hud.png` sekä P3-vertailukuvat.
+Windows, Godot 4.8 .NET, Radeon 740M, Forward+, 720p. Debug ja ExportRelease kääntyivät puhtaasti. Materiaalit 14/14, reitit 16/16 ja M0:n molemmat haarat läpäisty. Märkyydellä 0,65 liikkuva kamera antoi 93,66 → 114,57 FPS. Kahdessa kiinteässä näkymässä GPU-mediaani alitti B:n. P4:n kolmessa ajossa 3/2818 ruutua ylitti 16,67 ms.
 
-**Testitulokset (M0, Linux x86_64, Godot 4.8-stable Mono, .NET 10.0.115)** `dotnet build` (Debug) ja `dotnet build -c ExportRelease` 0 virhettä/varoitusta; `--headless --import` OK; `check_p3.gd` 14/14 PASS; `walk_p2.gd` 16/16 true; `handoff_m0.gd` läpäisi sekä `unseen`- että `seen`-haaran erillisissä prosesseissa (`PASS [suite] all handoff branches verified`), mukaan lukien kantaman ulkopuolinen `E`, välitön mittaus ja toisen `E`:n estyminen. Tarkemmat luvut ja koodihavainnot: `vaiheet/M0.md`.
+**Seuraava tehtävä** on Vilhon P4-katselmointi. Vertaa L:llä tornia, siltaa ja kojun lyhtyä sekä liiku märällä kadulla. Kirjaa hyväksyntä tai rajattu korjaustarve vain tähän tiedostoon ja vaiheraporttiin. Ei yhdistämistä eikä uutta vaihetta ennen päätöstä.
 
-**Avoin** Omistajan arvio P3:n kiillosta ja lähikohinasta, Radeon 740M GPU -ajo (`compare_p3.gd`, `review.gd`), P3-työkalujen latauspäätös, todellinen Windows-vientikoe, lähdeaineistojen tarkistus, M1-poistumisalueet, tallennuksen lataus ja näkyvät asut (P5). Kampanjavuosia ei lukittu. Tekstikoodaus tarkistettu (kaikki 67 tekstitiedostoa kelvollista UTF-8:aa ilman BOM:ää tai mojibakea; sekalainen CRLF/LF).
-
-**Viimeisin raportti** `vaiheet/M0.md`. Kirjaa jokaisessa vaihdossa päivä, lähtöcommit, omistaja, toteutettu muutos, tulokset, avoimet riskit, sallitut polut ja täsmälleen yksi seuraava tehtävä.
+Säilytä P1-kamera, liike, portaat, silta, P2.1-suodatus, P3-materiaalit ja M0-testit. P3:n kiillon ja kohinan omistaja-arvio, Windows-vienti, lisäosapäätökset ja M0:n aiemmat avoimet havainnot säilyvät. P4.5, P5 ja P5.5 ovat aloittamatta.
