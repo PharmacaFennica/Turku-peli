@@ -15,12 +15,11 @@ public partial class TuomiokirkkoBlockBuilder : Node3D
     private ShaderMaterial _plasterMat = null!;
     private ShaderMaterial _woodMat = null!;
     private ShaderMaterial _gravelMat = null!;
+    private ShaderMaterial _gendarmeMat = null!;
     private ShaderMaterial _waterMat = null!;
     private ShaderMaterial _lanternGlassMat = null!;
     private ShaderMaterial _foliageMat = null!;
     private ShaderMaterial _newspaperMat = null!;
-    private ShaderMaterial _gendarmeMat = null!;
-    private ShaderMaterial _contactMat = null!;
 
     public override void _Ready()
     {
@@ -34,6 +33,7 @@ public partial class TuomiokirkkoBlockBuilder : Node3D
         BuildGasLamps();
         BuildMarketStallAndContact();
         BuildPatrolGendarme();
+        AddChild(new FigureAdapter { Name = "FigureAdapter" });
 #if DEBUG
         AddChild(new ProjektAura.Core.Integrations.DebugOverlay { Name = "DebugOverlay" });
 #endif
@@ -74,7 +74,6 @@ public partial class TuomiokirkkoBlockBuilder : Node3D
         _newspaperMat = MakeMat("newspaper_stack_albedo.png", "newspaper_stack_roughness.png", Colors.White, 64f, 0.1f, false);
         _foliageMat = MakeMat("park_gravel_albedo.png", "park_gravel_roughness.png", new Color(1.15f, 0.78f, 0.32f), 32f, 0.3f);
         _gendarmeMat = MakeMat("gendarme_coat_albedo.png", "gendarme_coat_roughness.png", Colors.White, 64f, 0.4f, false);
-        _contactMat = MakeMat("wool_coat_albedo.png", "wool_coat_roughness.png", new Color(0.75f, 0.72f, 0.66f), 64f, 0.4f, false);
 
         _lanternGlassMat = MakeMat("plaster_ochre_albedo.png", "plaster_ochre_roughness.png", new Color(1f, 0.8f, 0.45f), 48f, 0f, false, 6.5f);
         _lanternGlassMat.SetShaderParameter("emission_color", new Color(1.0f, 0.68f, 0.24f));
@@ -501,9 +500,6 @@ public partial class TuomiokirkkoBlockBuilder : Node3D
 
         var contact = new ContactNpc { Name = "PressContactNpc", Position = new Vector3(0f, 0f, -1.1f) };
         stall.AddChild(contact);
-        AddVisualMesh(contact, "Body", new BoxMesh { Size = new Vector3(0.50f, 1.35f, 0.30f) }, new Vector3(0, 0.68f, 0), _contactMat);
-        AddVisualMesh(contact, "Head", new BoxMesh { Size = new Vector3(0.24f, 0.26f, 0.24f) }, new Vector3(0, 1.52f, 0), _plasterMat);
-        AddVisualMesh(contact, "Cap", new BoxMesh { Size = new Vector3(0.28f, 0.09f, 0.30f) }, new Vector3(0, 1.68f, 0.02f), _gendarmeMat);
     }
 
     private void BuildPatrolGendarme()
@@ -517,11 +513,5 @@ public partial class TuomiokirkkoBlockBuilder : Node3D
             Position = new Vector3(0f, 0.875f, 0f)
         };
         guard.AddChild(col);
-
-        AddVisualMesh(guard, "UniformCoat", new BoxMesh { Size = new Vector3(0.54f, 1.38f, 0.32f) }, new Vector3(0, 0.69f, 0), _gendarmeMat);
-        var face = MakeMat("plaster_ochre_albedo.png", "plaster_ochre_roughness.png", Colors.White, 64f, .35f, false);
-        AddVisualMesh(guard, "Head", new BoxMesh { Size = new Vector3(0.24f, 0.26f, 0.24f) }, new Vector3(0, 1.54f, 0), face);
-        AddVisualMesh(guard, "OfficerCap", new CylinderMesh { TopRadius = 0.17f, BottomRadius = 0.14f, Height = 0.12f, RadialSegments = 8 },
-            new Vector3(0, 1.72f, 0), _gendarmeMat);
     }
 }
